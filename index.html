@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog: Marketing Digital y CRM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals + Energetic & Playful Accents -->
+    <!-- Application Structure Plan: Se ha diseñado una SPA con una Carátula (Hero) que ocupa el 100% de la vista inicial, seguida por el cuerpo del dashboard. El dashboard en sí mantiene una navegación lateral fija y un área de contenido principal para acceso no lineal a las 7 secciones clave del informe. Esta estructura prioriza la presentación formal del equipo antes de la exploración interactiva del contenido. Las interacciones internas (gráficos, filtros, acordeones) desglosan la información compleja del reporte. -->
+    <!-- Visualization & Content Choices: Se mantienen las visualizaciones originales (Barras Horizontales, Dona, Diagramas HTML/CSS de Sinergia y Journey, Acordeón de Desafíos) para informar, comparar y organizar conceptos. Todos implementados con Chart.js o HTML/CSS/JS, sin uso de SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f4;
+            color: #3f3c3a;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+            border-left: 3px solid transparent;
+        }
+        .nav-link.active {
+            background-color: #edeae5;
+            color: #a16207;
+            border-left-color: #a16207;
+        }
+        .nav-link:hover {
+            background-color: #edeae5;
+        }
+        /* Estilos para la Carátula (Hero Section) */
+        .hero-section {
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #118AB2 0%, #073B4C 100%);
+        }
+        .hero-button {
+             transition: transform 0.3s ease;
+        }
+        .hero-button:hover {
+            transform: scale(1.05);
+        }
+        .synergy-element {
+            transition: all 0.3s ease-in-out;
+        }
+        .synergy-element:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- SECCIÓN DE CARÁTULA (PORTADA) -->
+    <section id="portada" class="hero-section flex items-center justify-center p-8 text-white">
+        <div class="container max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 items-center gap-10">
+            
+            <!-- Bloque Izquierdo: Títulos e Integrantes -->
+            <div class="space-y-8">
+                <p class="text-xl font-light opacity-80">COMPLEMENTO ESPECIALIZADO IX CICLO</p>
+                <h1 class="text-6xl md:text-7xl font-extrabold tracking-tight">
+                    MARKETING DIGITAL Y GESTIÓN DE RELACIÓN
+                </h1>
+                
+                <div class="pt-4 bg-white/10 p-6 rounded-xl shadow-inner">
+                    <h3 class="text-2xl font-semibold mb-4 border-b border-white/50 pb-2">Integrantes</h3>
+                    <div class="grid grid-cols-2 text-lg font-medium space-y-1">
+                        <!-- Columna 1 -->
+                        <div>
+                            <li>Chavez Cruz, Celio</li>
+                            <li>Chirito Gomez, Lorenzo</li>
+                            <li>Espejo Blas, Luis</li>
+                            <li>Giraldo Alcantara, Denilson</li>
+                        </div>
+                        <!-- Columna 2 -->
+                        <div>
+                            <li>Papa Reyes, Carlos</li>
+                            <li>Parraga Cabrel, Alexis</li>
+                            <li>Tahua Castillo, Cristhian</li>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#content-start" class="inline-flex items-center space-x-3 bg-[#FFD166] text-[#073B4C] font-black text-lg py-4 px-8 rounded-full shadow-xl hero-button mt-10">
+                    <span>IR AL BLOG INTERACTIVO</span>
+                    <span class="text-2xl">→</span>
+                </a>
+            </div>
+
+            <!-- Bloque Derecho: Icono del Tema -->
+            <div class="flex justify-center">
+                 <div class="w-full max-w-md p-12 bg-white/20 rounded-[3rem] backdrop-blur-sm shadow-2xl text-center border-4 border-white/30">
+                    <p class="text-9xl mb-4 transform rotate-6">📊</p>
+                    <p class="text-4xl font-extrabold text-[#FFD166]">GRUPO 05</p>
+                    <p class="text-xl font-medium mt-2">Análisis de Estrategias y Herramientas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CONTENIDO PRINCIPAL (DASHBOARD) -->
+    <div id="content-start" class="flex flex-col md:flex-row min-h-screen">
+        <aside class="w-full md:w-64 bg-[#f1efe9] border-r border-gray-200/80 sticky top-0 self-start">
+            <div class="px-6 py-4">
+                <h1 class="text-xl font-bold text-gray-800">Menú del Blog</h1>
+                <p class="text-sm text-gray-500">Navega por las secciones</p>
+            </div>
+            <nav id="main-nav" class="mt-4 flex flex-row md:flex-col overflow-x-auto md:overflow-x-hidden">
+                <a href="#fundamentos" class="nav-link active font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">1. Fundamentos</a>
+                <a href="#estrategias" class="nav-link font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">2. Estrategias y Herramientas</a>
+                <a href="#casos-uso" class="nav-link font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">3. Casos de Uso</a>
+                <a href="#experiencia" class="nav-link font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">4. Experiencia del Cliente</a>
+                <a href="#innovaciones" class="nav-link font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">5. Innovaciones y Tendencias</a>
+                <a href="#desafios" class="nav-link font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">6. Desafíos y Retos</a>
+                <a href="#comparativos" class="nav-link font-semibold text-sm flex-shrink-0 block py-3 px-6 text-gray-700">7. Casos de Estudio</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 p-4 sm:p-6 md:p-10">
+            
+            <section id="fundamentos" class="content-section space-y-8">
+                <header>
+                    <h2 class="text-3xl font-bold text-gray-800">1. Fundamentos del Marketing Digital y CRM</h2>
+                    <p class="mt-2 text-gray-600">Esta sección explora las definiciones básicas del Marketing Digital y la Gestión de la Relación con el Cliente (CRM), y cómo estas dos disciplinas se interconectan para crear estrategias de negocio exitosas. Interactúa con los elementos para descubrir la sinergia entre ellos.</p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <h3 class="font-bold text-lg text-yellow-800">¿Qué es Marketing Digital?</h3>
+                        <p class="mt-2 text-gray-600">Es el conjunto de estrategias de mercadotecnia ejecutadas en medios y canales de internet. Busca promocionar una marca, crear preferencia e incrementar las ventas a través de tácticas como SEO, redes sociales y marketing de contenidos.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <h3 class="font-bold text-lg text-yellow-800">¿Qué es CRM?</h3>
+                        <p class="mt-2 text-gray-600">Más que una herramienta, es una filosofía de gestión centrada en el cliente. El software CRM ayuda a las empresas a centralizar, optimizar y sincronizar todas las interacciones con los clientes, desde el marketing hasta las ventas y el servicio postventa.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-center text-gray-800 mb-4">La Sinergia Perfecta: Marketing Digital + CRM</h3>
+                    <div class="relative flex items-center justify-center h-48">
+                        <div class="synergy-element absolute w-36 h-36 bg-blue-200/50 rounded-full flex items-center justify-center text-center p-2 text-blue-800 font-semibold shadow-md" style="left: calc(50% - 8rem);">
+                            Marketing Digital<br><span class="font-normal text-xs">Atraer y Captar</span>
+                        </div>
+                        <div class="synergy-element absolute w-36 h-36 bg-green-200/50 rounded-full flex items-center justify-center text-center p-2 text-green-800 font-semibold shadow-md" style="right: calc(50% - 9rem);">
+                            CRM<br><span class="font-normal text-xs"></span>
+                        </div>
+                        <div id="synergy-overlap" class="absolute z-10 w-24 h-24 bg-yellow-400/80 rounded-full flex items-center justify-center text-center p-2 text-yellow-900 font-bold shadow-lg cursor-pointer" style="left: calc(50% - 3rem);">
+                            Éxito del Cliente
+                        </div>
+                        <div id="synergy-tooltip" class="hidden absolute z-20 bottom-full mb-2 w-64 bg-gray-800 text-white text-xs rounded py-2 px-3">
+                            El Marketing Digital atrae prospectos y el CRM los convierte en clientes leales al gestionar la relación a largo plazo, creando un ciclo de crecimiento sostenible.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="estrategias" class="content-section hidden space-y-8">
+                <header>
+                    <h2 class="text-3xl font-bold text-gray-800">2. Estrategias y Herramientas Clave</h2>
+                    <p class="mt-2 text-gray-600">Aquí se detallan los canales y plataformas que impulsan las estrategias modernas. Podemos explorar las plataformas CRM más populares, mientras que el gráfico muestra una distribución de la efectividad de los principales canales de marketing digital.</p>
+                </header>
+                
+                <div class="grid grid-cols-1 md:grid-cols-[0.4fr_0.6fr] gap-6">
+                    <!-- Columna Izquierda: Plataformas CRM -->
+                    <div class="flex flex-col">
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Plataformas CRM Populares</h3>
+                        <div class="grid grid-cols-2 gap-4 text-center flex-grow">
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80 flex flex-col justify-center">
+                                <p class="font-bold">Salesforce</p><p class="text-xs text-gray-500">Líder del mercado, reconocido por su amplia personalización, escalabilidad y ecosistema de aplicaciones empresariales en la nube.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80 flex flex-col justify-center">
+                                 <p class="font-bold">HubSpot</p><p class="text-xs text-gray-500">Ideal para estrategias Inbound Marketing, combina marketing, ventas y servicio en una interfaz intuitiva y fácil de usar.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80 flex flex-col justify-center">
+                                 <p class="font-bold">Zoho</p><p class="text-xs text-gray-500">Suite completa que integra herramientas de ventas, marketing, soporte y automatización, con una excelente relación costo-beneficio.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80 flex flex-col justify-center">
+                                 <p class="font-bold">SAP</p><p class="text-xs text-gray-500">Enfoque empresarial, diseñado para grandes organizaciones que requieren integración total con otros módulos del ecosistema SAP.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80 flex flex-col justify-center col-span-2">
+                                 <p class="font-bold">Dynamics</p><p class="text-xs text-gray-500">Destaca por su integración nativa con Microsoft 365, Power BI y Azure, ofreciendo una gestión centralizada y analítica avanzada.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Columna Derecha: Gráfico -->
+                    <div>
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Efectividad de Canales de Marketing Digital</h3>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                            <div class="chart-container">
+                                <canvas id="channelsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="casos-uso" class="content-section hidden space-y-8">
+                <header>
+                    <h2 class="text-3xl font-bold text-gray-800">3. Casos de Uso y Aplicaciones</h2>
+                    <p class="mt-2 text-gray-600">El verdadero poder del marketing digital y el CRM se ve en su aplicación práctica. Explora ejemplos de empresas líderes y cómo han utilizado estas herramientas para crecer. Usa los filtros para navegar entre diferentes tipos de empresas y sectores.</p>
+                </header>
+                
+                <div class="flex justify-center space-x-2 mb-6 flex-wrap">
+                    <button class="filter-btn active bg-yellow-600 text-white px-4 py-2 rounded-full text-sm font-semibold m-1" data-filter="all">Todos</button>
+                    <button class="filter-btn bg-white px-4 py-2 rounded-full text-sm font-semibold border m-1" data-filter="grandes">Grandes Empresas</button>
+                    <button class="filter-btn bg-white px-4 py-2 rounded-full text-sm font-semibold border m-1" data-filter="pymes">PyMEs & Startups</button>
+                    <button class="filter-btn bg-white px-4 py-2 rounded-full text-sm font-semibold border m-1" data-filter="sectores">Sectores</button>
+                </div>
+                
+                <div id="cases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="case-item bg-white p-6 rounded-lg shadow-sm border border-gray-200/80" data-category="grandes">
+                        <h4 class="font-bold text-lg">Amazon</h4>
+                        <p class="text-sm text-gray-600 mt-2">Utiliza un CRM avanzado y algoritmos de IA para personalizar las recomendaciones de productos, optimizando la experiencia de compra y fomentando la lealtad a través de una hiper-personalización.</p>
+                    </div>
+                    <div class="case-item bg-white p-6 rounded-lg shadow-sm border border-gray-200/80" data-category="grandes">
+                        <h4 class="font-bold text-lg">Netflix</h4>
+                        <p class="text-sm text-gray-600 mt-2">Su motor de recomendaciones, alimentado por el análisis del comportamiento del usuario (CRM), es clave para su estrategia de retención. El marketing de contenidos (tráilers, redes sociales) atrae nuevos suscriptores.</p>
+                    </div>
+                    <div class="case-item bg-white p-6 rounded-lg shadow-sm border border-gray-200/80" data-category="grandes">
+                        <h4 class="font-bold text-lg">Spotify</h4>
+                        <p class="text-sm text-gray-600 mt-2">Crea listas de reproducción personalizadas como "Descubrimiento Semanal" basándose en los datos de escucha de los usuarios, una perfecta combinación de CRM y automatización del marketing para mejorar la experiencia.</p>
+                    </div>
+                     <div class="case-item bg-white p-6 rounded-lg shadow-sm border border-gray-200/80" data-category="pymes">
+                        <h4 class="font-bold text-lg">Startup de E-commerce</h4>
+                        <p class="text-sm text-gray-600 mt-2">Implementa email marketing automatizado (lead nurturing) a través de HubSpot para guiar a los visitantes desde el primer contacto hasta la compra, aumentando las conversiones con un presupuesto limitado.</p>
+                    </div>
+                    <div class="case-item bg-white p-6 rounded-lg shadow-sm border border-gray-200/80" data-category="sectores">
+                        <h4 class="font-bold text-lg">Sector Turismo</h4>
+                        <p class="text-sm text-gray-600 mt-2">Las agencias de viajes utilizan CRM para gestionar las preferencias de los clientes y enviar ofertas personalizadas. El marketing en redes sociales y el SEO son cruciales para atraer viajeros.</p>
+                    </div>
+                     <div class="case-item bg-white p-6 rounded-lg shadow-sm border border-gray-200/80" data-category="sectores">
+                        <h4 class="font-bold text-lg">Sector Salud</h4>
+                        <p class="text-sm text-gray-600 mt-2">Las clínicas usan CRM para gestionar citas y comunicación con pacientes. El marketing de contenidos (blogs sobre salud) y SEO posicionan a los especialistas como autoridades en su campo.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="experiencia" class="content-section hidden space-y-8">
+                <header>
+                    <h2 class="text-3xl font-bold text-gray-800">4. Experiencia del Cliente y Fidelización</h2>
+                    <p class="mt-2 text-gray-600">El objetivo final es crear una experiencia memorable que convierta a los clientes en promotores de la marca. El CUSTOMER JOURNEY MAP es una herramienta fundamental, y la OMNICALIDAD es su clave. Aquí se presenta las 5 etapas de CJM.</p>
+                </header>
+
+                <div>
+                    <h3 class="text-xl font-bold text-center text-gray-800 mb-6">Etapas del Customer Journey Map</h3>
+                    <div id="journey-map" class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-2">
+                        <div class="journey-step text-center cursor-pointer p-2 rounded-lg" data-step="1">
+                            <div class="bg-white border-2 border-gray-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto font-bold text-xl text-gray-600">1</div>
+                            <p class="mt-2 font-semibold">Descubrimiento</p>
+                        </div>
+                        <div class="text-gray-300 hidden md:block">→</div>
+                        <div class="journey-step text-center cursor-pointer p-2 rounded-lg" data-step="2">
+                            <div class="bg-white border-2 border-gray-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto font-bold text-xl text-gray-600">2</div>
+                            <p class="mt-2 font-semibold">Consideración</p>
+                        </div>
+                        <div class="text-gray-300 hidden md:block">→</div>
+                        <div class="journey-step text-center cursor-pointer p-2 rounded-lg" data-step="3">
+                            <div class="bg-white border-2 border-gray-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto font-bold text-xl text-gray-600">3</div>
+                            <p class="mt-2 font-semibold">Compra</p>
+                        </div>
+                        <div class="text-gray-300 hidden md:block">→</div>
+                        <div class="journey-step text-center cursor-pointer p-2 rounded-lg" data-step="4">
+                            <div class="bg-white border-2 border-gray-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto font-bold text-xl text-gray-600">4</div>
+                            <p class="mt-2 font-semibold">Servicio</p>
+                        </div>
+                        <div class="text-gray-300 hidden md:block">→</div>
+                        <div class="journey-step text-center cursor-pointer p-2 rounded-lg" data-step="5">
+                            <div class="bg-white border-2 border-gray-300 w-16 h-16 rounded-full flex items-center justify-center mx-auto font-bold text-xl text-gray-600">5</div>
+                            <p class="mt-2 font-semibold">Fidelización</p>
+                        </div>
+                    </div>
+                    <div id="journey-details" class="mt-6 bg-white p-6 rounded-lg shadow-sm border border-gray-200/80 min-h-[100px]">
+                        <p class="text-gray-600">Seleccione una etapa para ver su descripción.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <h4 class="font-bold text-lg text-green-700">Omnicanalidad en Acción</h4>
+                        <p class="text-gray-600 mt-2">La Omnicanalidad garantiza una experiencia de cliente coherente y fluida a través de todos los puntos de contacto (web, app, tienda física, redes sociales, teléfono). El cliente puede empezar una conversación en un canal y terminarla en otro sin perder contexto. El CRM es la base tecnológica que hace esto posible.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200/80">
+                        <h4 class="font-bold text-lg text-green-700">Programas de Fidelización Exitosos</h4>
+                        <p class="text-gray-600 mt-2">Los programas de fidelización fortalecen la personalazación gracias al CRM. Van más allá de los descuentos; se centran en ofrecer valor emocional y recompensas relevantes basadas en el historial de compras y el comportamiento registrado. Esto incrementa el CLV (Customer Lifetime Value).</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="innovaciones" class="content-section hidden space-y-8">
+                 <header>
+                    <h2 class="text-3xl font-bold text-gray-800">5. Innovaciones y Tendencias</h2>
+                    <p class="mt-2 text-gray-600">El ecosistema digital está en constante evolución. Esta sección destaca las tendencias emergentes que están redefiniendo la interacción con el cliente. Ademá, el siguiente gráfico muestra el Net Promoter Score (NPS), una métrica clave de lealtad.</p>
+                </header>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                            <h4 class="font-bold text-orange-700">Marketing Conversacional (Chatbots y WhatsApp)</h4>
+                            <p class="text-sm text-gray-600">La interacción instantánea 24/7 es un estándar. Plataformas como WhatsApp Business se integran al CRM para automatizar el soporte, calificar leads y enviar notificaciones personalizadas, acortando el ciclo de venta.</p>
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                            <h4 class="font-bold text-orange-700">Social CRM: La Visión 360°</h4>
+                            <p class="text-sm text-gray-600">Implica la integración de datos de interacción social (menciones, comentarios, likes) en el expediente del cliente dentro del CRM, permitiendo a los equipos de ventas y servicio tener un contexto completo antes de cualquier comunicación.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                            <h4 class="font-bold text-orange-700">Marketing Predictivo con IA</h4>
+                            <p class="text-sm text-gray-600">La Inteligencia Artificial analiza grandes volúmenes de datos para predecir comportamientos, identificando qué clientes tienen más riesgo de abandono (Churn) o qué productos serán populares en el futuro, permitiendo una acción de marketing proactiva y muy rentable.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                        <h4 class="font-bold text-orange-700">La Nube y el Acceso a Datos</h4>
+                        <p class="text-sm text-gray-600">La mayoría de las innovaciones dependen de soluciones CRM basadas en la nube. Esto permite la escalabilidad, la integración fluida con herramientas de marketing digital y el acceso a la información del cliente en tiempo real desde cualquier dispositivo y ubicación.</p>
+                    </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Métricas de Valor del Cliente (CLV y NPS)</h3>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                            <div class="chart-container" style="height: 300px; max-height: 350px;">
+                                <canvas id="npsChart"></canvas>
+                            </div>
+                            <p class="text-center text-xs text-gray-500 mt-2">NPS: Mide la lealtad (Promotores vs. Detractores). Además, el CLV (Customer Lifetime Value) es la ganancia total que se espera de un cliente durante toda su relación con la empresa, siendo la métrica financiera más importante del CRM.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="desafios" class="content-section hidden space-y-8">
+                <header>
+                    <h2 class="text-3xl font-bold text-gray-800">6. Desafíos y Retos</h2>
+                    <p class="mt-2 text-gray-600">A pesar de sus beneficios, la implementación de estrategias digitales y CRM no está libre de obstáculos. A continuación se presentan los desafíos más comunes que enfrentan las organizaciones.</p>
+                </header>
+                
+                <div id="challenges-accordion" class="space-y-3">
+                    <div class="accordion-item bg-white border border-gray-200/80 rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left font-bold p-4 flex justify-between items-center">
+                            Ética y Privacidad de Datos
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 border-t">
+                            <p class="text-gray-600">Regulaciones como GDPR (General Data Protection Regulation) en Europa exigen un manejo transparente y seguro de los datos personales. Las empresas deben priorizar la confianza del consumidor y cumplir con las leyes locales para evitar sanciones y daños a su reputación.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200/80 rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left font-bold p-4 flex justify-between items-center">
+                            Saturación Publicitaria y Ad-blockers
+                            <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 border-t">
+                            <p class="text-gray-600">Los consumidores están expuestos a miles de anuncios diarios, lo que lleva a la "ceguera publicitaria" y al aumento del uso de bloqueadores de anuncios. El reto es crear contenido de valor que los usuarios elijan consumir (Inbound Marketing).</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200/80 rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left font-bold p-4 flex justify-between items-center">
+                            Reputación Online y Manejo de Crisis
+                             <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 border-t">
+                             <p class="text-gray-600">Una queja o una mala reseña pueden viralizarse rápidamente en redes sociales. Es crucial tener un plan de monitoreo y respuesta para gestionar crisis digitales de forma proactiva y proteger la imagen de la marca.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item bg-white border border-gray-200/80 rounded-lg shadow-sm">
+                        <button class="accordion-header w-full text-left font-bold p-4 flex justify-between items-center">
+                            Barreras en la Adopción de CRM
+                             <span class="transform transition-transform duration-300">▼</span>
+                        </button>
+                        <div class="accordion-content hidden p-4 border-t">
+                             <p class="text-gray-600">La resistencia al cambio cultural, la falta de capacitación del personal y la percepción de altos costos iniciales son barreras comunes que ralentizan la plena adopción de la filosofía CRM.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="comparativos" class="content-section hidden space-y-8">
+                <header>
+                    <h2 class="text-3xl font-bold text-gray-800">7. Estudio Comparativo de Enfoques</h2>
+                    <p class="mt-2 text-gray-600">Esta sección ofrece un análisis comparativo de estrategias y herramientas, ayudando a las empresas a tomar decisiones informadas. Presentamos la tabla comparativa de plataformas CRM y el gráfico que ilustra las diferencias de enfoque entre grandes empresas y PyMEs.</p>
+                </header>
+
+                <!-- NUEVO CONTENEDOR GRID RESPONSIVO: Pone los bloques uno al lado del otro en pantallas grandes (lg:) -->
+                <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
+                    
+                    <!-- Bloque del Gráfico (ocupa 1 columna en móvil, 1/2 en lg+) -->
+                    <div>
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Enfoque Estratégico: Grandes vs. Pequeñas Empresas</h3>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-200/80">
+                            <div class="chart-container">
+                                <canvas id="comparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque de la Tabla (ocupa 1 columna en móvil, 1/2 en lg+) -->
+                    <div>
+                        <!-- Eliminado mt-8 para alinearse mejor con el gráfico en pantalla grande. -->
+                        <h3 class="text-xl font-bold text-center text-gray-800 mb-4">Tabla Comparativa de Plataformas CRM</h3>
+                        <div class="overflow-x-auto bg-white rounded-lg shadow-sm border border-gray-200/80">
+                            <table class="w-full text-sm text-left text-gray-500 text-center">
+                                <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 w-1/6">Plataforma</th>
+                                        <th scope="col" class="px-6 py-3 w-1/3">Ideal Para</th>
+                                        <th scope="col" class="px-6 py-3 w-1/6">Ventaja Principal</th>
+                                        <th scope="col" class="px-6 py-3 w-1/3">Modelo de Costo</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-center align-middle">
+                                    <tr class="bg-white border-b">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Salesforce</th>
+                                        <td class="px-6 py-4">Empresas de medianas a grandes</td>
+                                        <td class="px-6 py-4">Personalización y escalabilidad</td>
+                                        <td class="px-6 py-4">Premium (Alto)</td>
+                                    </tr>
+                                    <tr class="bg-white border-b">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">HubSpot</th>
+                                        <td class="px-6 py-4">PyMEs y Startups (Inbound)</td>
+                                        <td class="px-6 py-4">Facilidad de uso y versión gratuita</td>
+                                        <td class="px-6 py-4">Freemium (Variable)</td>
+                                    </tr>
+                                    <tr class="bg-white border-b">
+                                        <th scope="row" class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap">Zoho CRM</th>
+                                        <td class="px-6 py-4">PyMEs que buscan una suite integrada</td>
+                                        <td class="px-6 py-4">Excelente relación calidad-precio</td>
+                                        <td class="px-6 py-4">Asequible (Bajo-Medio)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const contentSections = document.querySelectorAll('.content-section');
+
+    const setActiveLink = (link) => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+    };
+
+    const showContent = (contentId) => {
+        contentSections.forEach(section => {
+            section.classList.add('hidden');
+        });
+        const activeSection = document.getElementById(contentId);
+        if (activeSection) {
+            activeSection.classList.remove('hidden');
+        }
+    };
+    
+    // Inicia el dashboard mostrando la primera sección
+    showContent('fundamentos'); 
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const contentId = this.getAttribute('href').substring(1);
+            setActiveLink(this);
+            showContent(contentId);
+            document.getElementById('content-start').scrollIntoView();
+        });
+    });
+    
+    // Synergy diagram interaction
+    const overlap = document.getElementById('synergy-overlap');
+    const tooltip = document.getElementById('synergy-tooltip');
+    overlap.addEventListener('mouseenter', () => {
+        tooltip.classList.remove('hidden');
+    });
+    overlap.addEventListener('mouseleave', () => {
+        tooltip.classList.add('hidden');
+    });
+
+    // Filter for cases
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const caseItems = document.querySelectorAll('.case-item');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => {
+                b.classList.remove('active', 'bg-yellow-600', 'text-white');
+                b.classList.add('bg-white');
+            });
+            btn.classList.add('active', 'bg-yellow-600', 'text-white');
+            btn.classList.remove('bg-white');
+            
+            const filter = btn.dataset.filter;
+            
+            caseItems.forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Customer Journey Map
+    const journeySteps = document.querySelectorAll('.journey-step');
+    const journeyDetails = document.getElementById('journey-details');
+    const journeyData = {
+        1: { title: "Descubrimiento", text: "El cliente potencial identifica una necesidad y busca soluciones. Las marcas aparecen a través de SEO, anuncios (SEM) o redes sociales." },
+        2: { title: "Consideración", text: "El cliente compara diferentes opciones. El marketing de contenidos (blogs, guías comparativas) y las reseñas son clave en esta fase." },
+        3: { title: "Compra", text: "El cliente toma la decisión. Una experiencia de compra online fácil y segura, junto con ofertas claras, facilita la conversión." },
+        4: { title: "Servicio", text: "El cliente utiliza el producto/servicio. Un buen soporte postventa (chatbots, emails) es fundamental para su satisfacción." },
+        5: { title: "Fidelización", text: "La marca busca retener al cliente. Programas de lealtad, comunicación personalizada (vía CRM) y ofertas exclusivas fomentan la repetición de compra." }
+    };
+
+    journeySteps.forEach(step => {
+        step.addEventListener('click', () => {
+             journeySteps.forEach(s => s.querySelector('div').classList.remove('bg-yellow-400/80', 'border-yellow-600'));
+             step.querySelector('div').classList.add('bg-yellow-400/80', 'border-yellow-600');
+
+            const stepData = journeyData[step.dataset.step];
+            journeyDetails.innerHTML = `<h4 class="font-bold text-lg">${stepData.title}</h4><p class="mt-2 text-gray-600">${stepData.text}</p>`;
+        });
+    });
+    
+    // Challenges Accordion
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach(item => {
+        const header = item.querySelector('.accordion-header');
+        header.addEventListener('click', () => {
+            const content = item.querySelector('.accordion-content');
+            const icon = header.querySelector('span');
+            
+            const isVisible = !content.classList.contains('hidden');
+            
+            if (isVisible) {
+                content.classList.add('hidden');
+                icon.style.transform = '';
+            } else {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
+
+    // Chart Initialization
+    const initCharts = () => {
+        const channelsCtx = document.getElementById('channelsChart')?.getContext('2d');
+        if (channelsCtx) {
+            new Chart(channelsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['SEO', 'SEM', 'Redes Sociales', 'Email Marketing', 'Marketing de Contenidos'],
+                    datasets: [{
+                        label: 'Efectividad Percibida',
+                        data: [85, 78, 75, 90, 82],
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.6)',
+                            'rgba(255, 99, 132, 0.6)',
+                            'rgba(75, 192, 192, 0.6)',
+                            'rgba(255, 206, 86, 0.6)',
+                            'rgba(153, 102, 255, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(54, 162, 235, 1)',
+                            'rgba(255, 99, 132, 1)',
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(255, 206, 86, 1)',
+                            'rgba(153, 102, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true, max: 100 } }
+                }
+            });
+        }
+        
+        const npsCtx = document.getElementById('npsChart')?.getContext('2d');
+        if(npsCtx) {
+             new Chart(npsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Promotores (9-10)', 'Pasivos (7-8)', 'Detractores (0-6)'],
+                    datasets: [{
+                        label: 'NPS Distribution',
+                        data: [55, 30, 15],
+                        backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: { callbacks: { label: (context) => `${context.label}: ${context.raw}%` } }
+                    }
+                }
+            });
+        }
+
+        const comparisonCtx = document.getElementById('comparisonChart')?.getContext('2d');
+        if (comparisonCtx) {
+            new Chart(comparisonCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Branding y Alcance', 'Generación de Leads', 'Fidelización', 'Análisis de Datos'],
+                    datasets: [{
+                        label: 'Grandes Empresas',
+                        data: [90, 70, 85, 95],
+                        backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'PyMEs',
+                        data: [60, 85, 75, 70],
+                        backgroundColor: 'rgba(255, 159, 64, 0.6)',
+                        borderColor: 'rgba(255, 159, 64, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 100 }
+                    },
+                    plugins: {
+                        title: { display: true, text: 'Prioridades Estratégicas' },
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+    };
+
+    initCharts();
+});
+</script>
+
+</body>
+</html>
